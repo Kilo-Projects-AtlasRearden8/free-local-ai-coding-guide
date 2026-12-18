@@ -5,7 +5,7 @@
 A beginner manual for coding with AI at $0 cost, published by Asdale Dynamics, LLC.
 
 - `idea.md` — problem, who it is for, how people cope today, alternatives, verdict (BUILD)
-- `README.md` — overview, Usage section with copy-paste commands, Asdale Dynamics credit
+- `README.md` — warm, polished overview with Usage section (copy-paste commands) and Asdale Dynamics credit
 - `LICENSE` — MIT License, Copyright (c) 2026 Asdale Dynamics, LLC
 - `package.json` — offline test script (`npm test` / `node --test`)
 - `test/guide.test.js` — 10 automated offline tests
@@ -21,19 +21,25 @@ ls docs/
 cat docs/01-getting-started.md
 ```
 
-Or open the HTML site:
+Or open the HTML home page in your browser:
 
 ```bash
-xdg-open site/index.html   # Linux
-open site/index.html       # macOS
-# Windows: start site/index.html
+# Linux
+xdg-open site/index.html
+
+# macOS
+open site/index.html
+
+# Windows
+start site/index.html
 ```
 
-Follow the steps: install Ollama from https://ollama.com, run `ollama pull qwen2.5-coder:3b`, connect Continue (VS Code) or Aider (terminal) to `http://localhost:11434`, work offline with no API key.
+Follow the hands-on steps: install Ollama from https://ollama.com, run `ollama pull qwen2.5-coder:3b`, connect Continue (VS Code) or Aider (terminal) to `http://localhost:11434`, work offline with no API key.
 
 ## Run the tests
 
 ```bash
+npm install
 npm test
 ```
 

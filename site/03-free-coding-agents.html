@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Free Coding Agents — Free Local AI Coding Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<h1>Free Local AI Coding Guide</h1>
+<p class="subtitle">Code with AI for $0 — Ollama, free coding agents, privacy, no keys. Published by Asdale Dynamics, LLC.</p>
+</div>
+</header>
+
+<nav class="site-nav">
+<div class="wrapper">
+<a href="index.html">Home</a>
+<a href="01-getting-started.html">1. Getting Started</a>
+<a href="02-ollama-local-models.html">2. Ollama &amp; Local Models</a>
+<a href="03-free-coding-agents.html">3. Free Coding Agents</a>
+<a href="04-privacy-no-key-setup.html">4. Privacy &amp; No Keys</a>
+<a href="05-verifying-zero-cost.html">5. Verify $0 Cost</a>
+</div>
+</nav>
+
+<main class="wrapper">
+<article>
+<h1>Connect a Free Coding Agent to Ollama</h1>
+<p>A coding agent is a helper inside your code editor that reads your code, suggests changes, and writes new functions for you. Paid agents such as Cursor and GitHub Copilot send your code to their servers and charge a monthly subscription. The free alternative is to connect an open-source coding agent to your local Ollama model.</p>
+<p>This section shows two free options: <strong>Continue</strong> (a Visual Studio Code extension) and <strong>Aider</strong> (a terminal tool). Both work with Ollama, both need no API key, and both keep your code on your computer.</p>
+
+<h2>Option A: Continue (free VS Code extension)</h2>
+<p>Continue is the easiest way to start. It runs inside Visual Studio Code and talks to Ollama on <code>localhost:11434</code>.</p>
+
+<h3>Step 1: Install Visual Studio Code</h3>
+<p>If you do not have it, download Visual Studio Code from https://code.visualstudio.com. It is free for individuals and businesses.</p>
+
+<h3>Step 2: Install the Continue extension</h3>
+<p>Open Visual Studio Code, click the Extensions icon on the left (or press <code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>), search for <strong>Continue</strong>, and click Install. The Continue logo looks like a small arrow.</p>
+
+<h3>Step 3: Tell Continue to use your local Ollama model</h3>
+<p>Open the Continue settings panel in VS Code. You are looking for the model configuration, usually in a file named <code>config.json</code> inside the Continue sidebar. Add or edit an entry so it looks like this:</p>
+<pre><code>{
+  "model": {
+    "provider": "ollama",
+    "model": "qwen2.5-coder:3b",
+    "baseUrl": "http://localhost:11434"
+  }
+}</code></pre>
+<p>Save the file. Continue will now send requests to Ollama on your own computer instead of to a cloud service.</p>
+
+<h3>Step 4: Start coding with the agent</h3>
+<p>Open any code file or create a new one. In the Continue chat panel on the right, type:</p>
+<pre><code>Create a Python function that checks whether a date string is valid.</code></pre>
+<p>Continue will suggest code. You can accept the suggestion, ask for changes, or paste in your own code and ask Continue to explain it or fix a bug.</p>
+
+<h3>What this means</h3>
+<p>Continue sends your code to <code>http://localhost:11434</code>, which is Ollama running on your computer. No account, no API key, and no monthly charge. Your code stays on your machine.</p>
+
+<h2>Option B: Aider (free terminal coding agent)</h2>
+<p>Aider is a command-line coding agent. It works inside your terminal and can edit files directly. It pairs well with Ollama for people who like working in the terminal.</p>
+
+<h3>Step 1: Install Aider</h3>
+<p>Aider requires Python. If you have Python installed, run:</p>
+<pre><code>pip install aider-chat</code></pre>
+<p>If you do not have Python, download it from https://python.org first, then run the command above.</p>
+
+<h3>Step 2: Tell Aider to use Ollama</h3>
+<p>Run aider with the Ollama model:</p>
+<pre><code>aider --model ollama/qwen2.5-coder:3b</code></pre>
+<p>Aider will connect to <code>http://localhost:11434</code> by default. If you need to set the address explicitly, use:</p>
+<pre><code>aider --model ollama/qwen2.5-coder:3b --ollama-base-url http://localhost:11434</code></pre>
+
+<h3>Step 3: Code in your project folder</h3>
+<p>Run aider inside a folder that contains your code:</p>
+<pre><code>cd ~/my-project
+aider --model ollama/qwen2.5-coder:3b</code></pre>
+<p>Inside aider, type:</p>
+<pre><code>Add a function that converts Celsius to Fahrenheit to the file converter.py.</code></pre>
+<p>Aider will read the file, suggest edits, and apply them if you approve.</p>
+
+<h3>What this means</h3>
+<p>Aider talks to your local Ollama model. There is no cloud account to create and no API key to manage.</p>
+
+<h2>Choosing between Continue and Aider</h2>
+<table>
+<thead>
+<tr><th></th><th>Continue</th><th>Aider</th></tr>
+</thead>
+<tbody>
+<tr><td>Best for</td><td>Visual Studio Code users who want a chat panel</td><td>Terminal users who want direct file edits</td></tr>
+<tr><td>Setup</td><td>Install extension, paste config</td><td>Install with pip, run one command</td></tr>
+<tr><td>Code stays local</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Cost</td><td>$0</td><td>$0</td></tr>
+</tbody>
+</table>
+<p>Pick one to start. You can try the other later.</p>
+
+<h2>What this means: no API keys</h2>
+<p>Paid coding agents ask you to paste an API key — a secret string that identifies a paid account and authorizes billing. With local Ollama, neither Continue nor Aider needs one. If a setup screen asks for an API key, look for a "local" or "Ollama" option instead. You will not enter a credit card number anywhere in this guide.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Continue cannot connect to Ollama</strong> — Make sure Ollama is running (<code>ollama serve</code>) and that the <code>baseUrl</code> in Continue's config is <code>http://localhost:11434</code>.</li>
+<li><strong>Model not found</strong> — Run <code>ollama list</code> to confirm the model is downloaded, and check that the name in your config matches exactly, including <code>qwen2.5-coder:3b</code>.</li>
+<li><code>pip: command not found</strong> — Install Python first, then try <code>python -m pip install aider-chat</code>.</li>
+</ul>
+
+<h2>Next step</h2>
+<p>Your coding agent is now connected to a local model. The next step is to confirm that everything stays private and that no keys are needed at all. <a href="04-privacy-no-key-setup.html">Continue to Keep Everything Private and Key-Free &rarr;</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+<div class="wrapper">
+<p>&copy; 2026 Asdale Dynamics, LLC. Free Local AI Coding Guide. Education only, not medical advice.</p>
+</div>
+</footer>
+</body>
+</html>

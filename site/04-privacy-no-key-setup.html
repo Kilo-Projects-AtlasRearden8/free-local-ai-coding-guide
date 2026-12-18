@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4. Privacy &amp; No Keys — Free Local AI Coding Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<h1>Free Local AI Coding Guide</h1>
+<p class="subtitle">Code with AI for $0 — Ollama, free coding agents, privacy, no keys. Published by Asdale Dynamics, LLC.</p>
+</div>
+</header>
+
+<nav class="site-nav">
+<div class="wrapper">
+<a href="index.html">Home</a>
+<a href="01-getting-started.html">1. Getting Started</a>
+<a href="02-ollama-local-models.html">2. Ollama &amp; Local Models</a>
+<a href="03-free-coding-agents.html">3. Free Coding Agents</a>
+<a href="04-privacy-no-key-setup.html">4. Privacy &amp; No Keys</a>
+<a href="05-verifying-zero-cost.html">5. Verify $0 Cost</a>
+</div>
+</nav>
+
+<main class="wrapper">
+<article>
+<h1>Keep Everything Private and Key-Free</h1>
+<p>One of the best reasons to run AI locally is privacy. When you use a public chatbot, your code and questions travel to someone else's servers. When you use Ollama and a local coding agent, nothing leaves your computer unless you choose to share it.</p>
+<p>This section explains how to confirm your setup is private, how to work offline, and why you will never need an API key.</p>
+
+<h2>What private means in this guide</h2>
+<p>Private means:</p>
+<ul>
+<li>Your code stays on your computer's disk</li>
+<li>Your prompts and the AI's answers stay on your computer</li>
+<li>No company reads, stores, or trains on your code</li>
+<li>You can disconnect from the internet and keep working</li>
+</ul>
+
+<h2>Confirm that Ollama is local only</h2>
+<p>Ollama listens on <code>http://localhost:11434</code>. The word <code>localhost</code> means this computer only. It is not a public address, and other people on the internet cannot reach it.</p>
+<p>To confirm Ollama is not reachable from outside your machine, run:</p>
+<pre><code>curl http://localhost:11434/api/tags</code></pre>
+<p>You should see a list of your downloaded models. If you try that same address from another device on your network and it does not connect, Ollama is bound to your computer only.</p>
+<p>On most installations Ollama binds to <code>127.0.0.1</code>, the loopback address that means "this machine." If you ever see Ollama configured with <code>0.0.0.0</code>, that means it is listening on all network addresses — change it back to <code>127.0.0.1</code> for maximum privacy.</p>
+
+<h2>Work completely offline</h2>
+<p>Once you have downloaded Ollama and your model, you do not need the internet.</p>
+<ol>
+<li>Disconnect from Wi-Fi or unplug the ethernet cable.</li>
+<li>Run <code>ollama run qwen2.5-coder:3b</code> in your terminal.</li>
+<li>Ask a coding question. The model answers without any network access.</li>
+</ol>
+<p>Your coding agent works the same way offline, because it sends requests to <code>localhost:11434</code>, which does not require an internet connection.</p>
+
+<h2>No API keys, ever</h2>
+<p>Paid AI services require an API key — a secret string that proves you have an account and authorizes billing. With local Ollama:</p>
+<ul>
+<li>There is no account to create</li>
+<li>There is no key to copy or paste</li>
+<li>There is nothing to leak in a git commit or a screenshot</li>
+</ul>
+<p>If a tutorial or extension asks you to paste an API key to use a local model, look for an "Ollama," "local," or "none" option instead. You will not enter a credit card number anywhere in this guide.</p>
+
+<h2>What this means for your code</h2>
+<p>Because the model runs locally, you can safely:</p>
+<ul>
+<li>Paste private project code into the coding agent</li>
+<li>Experiment with scripts that contain personal information</li>
+<li>Work on client or employer code without sending it to a third party</li>
+</ul>
+<p>You still should not paste passwords or secret keys into any AI, local or otherwise, as a general safety habit. But your ordinary code stays yours.</p>
+
+<h2>Checking that nothing phones home</h2>
+<p>If you want extra certainty, you can watch Ollama's network use. On Linux or macOS, run this in a separate terminal while you chat with the model:</p>
+<pre><code>nettop -p 11434   # macOS</code></pre>
+<p>or on Linux:</p>
+<pre><code>ss -tlnp | grep 11434</code></pre>
+<p>You will see connections only to your own machine. There are no calls to external AI servers.</p>
+
+<h2>Privacy does not mean perfect security</h2>
+<p>Local AI keeps your code off public chatbot servers, but it does not replace good security habits:</p>
+<ul>
+<li>Keep your computer's operating system updated</li>
+<li>Use a screen lock when you step away</li>
+<li>Back up your code folders regularly</li>
+<li>Do not paste actual passwords, even into local tools</li>
+</ul>
+
+<h2>Next step</h2>
+<p>Your setup is private and key-free. The final step is to verify that the whole thing costs $0. <a href="05-verifying-zero-cost.html">Continue to Verify Your Cost Is $0 &rarr;</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+<div class="wrapper">
+<p>&copy; 2026 Asdale Dynamics, LLC. Free Local AI Coding Guide. Education only, not medical advice.</p>
+</div>
+</footer>
+</body>
+</html>

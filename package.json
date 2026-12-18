@@ -1,0 +1,16 @@
+{
+  "name": "free-local-ai-coding-guide",
+  "version": "1.0.0",
+  "description": "Beginner manual for free local AI coding with Ollama, free coding agents, privacy, no-key setup, and $0 cost verification. Published by Asdale Dynamics, LLC.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "files": [
+    "docs/",
+    "site/",
+    "README.md",
+    "LICENSE"
+  ]
+}

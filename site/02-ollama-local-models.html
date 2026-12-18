@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Ollama &amp; Local Models — Free Local AI Coding Guide</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrapper">
+<h1>Free Local AI Coding Guide</h1>
+<p class="subtitle">Code with AI for $0 — Ollama, free coding agents, privacy, no keys. Published by Asdale Dynamics, LLC.</p>
+</div>
+</header>
+
+<nav class="site-nav">
+<div class="wrapper">
+<a href="index.html">Home</a>
+<a href="01-getting-started.html">1. Getting Started</a>
+<a href="02-ollama-local-models.html">2. Ollama &amp; Local Models</a>
+<a href="03-free-coding-agents.html">3. Free Coding Agents</a>
+<a href="04-privacy-no-key-setup.html">4. Privacy &amp; No Keys</a>
+<a href="05-verifying-zero-cost.html">5. Verify $0 Cost</a>
+</div>
+</nav>
+
+<main class="wrapper">
+<article>
+<h1>Install Ollama and Run Your First Local Model</h1>
+<p>Ollama is free, open-source software that downloads and runs AI models on your own computer. Once a model is downloaded, it stays on your machine. You can turn off the internet and keep coding with AI.</p>
+<p>This section walks you through installing Ollama, downloading a coding model, and testing it. No credit card is required at any point.</p>
+
+<h2>Step 1: Check that your computer can run Ollama</h2>
+<p>Ollama runs on Windows, macOS, and Linux. The main requirement is memory (RAM). AI models use RAM while they run, so the model you choose should match your computer.</p>
+<table>
+<thead>
+<tr><th>Computer RAM</th><th>Recommended model</th><th>What it feels like</th></tr>
+</thead>
+<tbody>
+<tr><td>8 GB</td><td><code>qwen2.5-coder:0.5b</code> or <code>deepseek-coder:1.3b</code></td><td>Small, fast, good for simple scripts</td></tr>
+<tr><td>16 GB</td><td><code>qwen2.5-coder:3b</code> or <code>deepseek-coder:6.7b</code></td><td>Stronger, good for most beginner coding</td></tr>
+<tr><td>32 GB or more</td><td><code>qwen2.5-coder:7b</code> or <code>qwen2.5-coder:14b</code></td><td>Very capable, slower on older machines</td></tr>
+</tbody>
+</table>
+<p>If you are not sure, start with <code>qwen2.5-coder:3b</code>. It is a good balance for beginners, and you can switch models later.</p>
+<p>You do not need a graphics card. Ollama runs fine on your processor, though it will be faster if your computer has a modern GPU.</p>
+
+<h2>Step 2: Install Ollama</h2>
+<p>Go to https://ollama.com and download the installer for your operating system.</p>
+<ul>
+<li><strong>Windows:</strong> download the <code>.exe</code> installer and run it. Ollama installs as a background service.</li>
+<li><strong>macOS:</strong> download the <code>.dmg</code>, open it, and drag Ollama into your Applications folder.</li>
+<li><strong>Linux:</strong> open a terminal and run the official install script:</li>
+</ul>
+<pre><code>curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+<p>After installation, open a terminal (Command Prompt or PowerShell on Windows, Terminal on macOS or Linux) and type:</p>
+<pre><code>ollama --version</code></pre>
+<p>You should see a version number such as <code>ollama version is 0.6.x</code>. If you see <code>command not found</code>, restart your terminal and try again.</p>
+
+<h2>Step 3: Start Ollama</h2>
+<p>Ollama usually starts automatically after installation. To check, type:</p>
+<pre><code>ollama serve</code></pre>
+<p>If Ollama is already running, you will see a message saying the port is already in use. That is fine — it means Ollama is ready. Leave that terminal open, or close it if Ollama runs as a background service on your system.</p>
+<p>Ollama listens on <code>http://localhost:11434</code>. That address means "my own computer." Nothing goes to the internet when you use it.</p>
+
+<h2>Step 4: Download your first coding model</h2>
+<p>In your terminal, run:</p>
+<pre><code>ollama pull qwen2.5-coder:3b</code></pre>
+<p>You will see a progress bar. The download is about 2 GB. On a typical home connection this takes a few minutes. Once it finishes, the model is stored on your computer and you do not need to download it again unless you want a different one.</p>
+<p>To see every model you have downloaded, run:</p>
+<pre><code>ollama list</code></pre>
+
+<h2>Step 5: Run the model and ask it a coding question</h2>
+<p>Start a chat with the model:</p>
+<pre><code>ollama run qwen2.5-coder:3b</code></pre>
+<p>When the prompt changes to <code>&gt;&gt;&gt;</code>, type a coding question:</p>
+<pre><code>Write a small Python script that reads a list of names and prints a greeting for each one.</code></pre>
+<p>The model will answer right in your terminal. When you are done, type <code>/bye</code> to exit the chat.</p>
+
+<h2>Step 6: Try a second model (optional)</h2>
+<p>If you want to compare, download a smaller model:</p>
+<pre><code>ollama pull deepseek-coder:1.3b
+ollama run deepseek-coder:1.3b</code></pre>
+<p>Ask the same coding question and see which answers you prefer. You can keep as many models as your computer has space for.</p>
+
+<h2>What this means: models stay local</h2>
+<p>When you run <code>ollama pull</code>, the model file is saved on your disk. When you run <code>ollama run</code>, the model executes on your processor. Your questions and the model's answers travel between Ollama and your terminal only — they never leave your computer unless you explicitly share them.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong><code>ollama: command not found</code></strong> — Restart your terminal after installing. On Linux, you may need to log out and back in.</li>
+<li><strong>Not enough memory</strong> — If the model is slow or crashes, try a smaller model such as <code>qwen2.5-coder:0.5b</code>.</li>
+<li><strong>Download fails</strong> — Check your internet connection and run <code>ollama pull qwen2.5-coder:3b</code> again. Ollama resumes interrupted downloads.</li>
+</ul>
+
+<h2>Next step</h2>
+<p>You now have a local AI model that can read and write code. The next step is to connect a free coding agent to it so you can use the model directly inside your editor. <a href="03-free-coding-agents.html">Continue to Connect a Free Coding Agent to Ollama &rarr;</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+<div class="wrapper">
+<p>&copy; 2026 Asdale Dynamics, LLC. Free Local AI Coding Guide. Education only, not medical advice.</p>
+</div>
+</footer>
+</body>
+</html>
